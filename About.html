@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <title>Soft Swirl-About</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <style>
+body {
+    margin: 0;
+    padding-top: 90px;
+
+
+}
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        .carousel-item img {
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .carousel-item:hover {
+            transform: scale(1.03);
+            transition: 0.3s;
+        }
+
+        .product-img {
+            height: 300px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+.nav-link.active {
+    text-decoration: underline;
+    font-weight: 900;
+}
+
+        footer h2 {
+            font-size: 14px;
+            padding-top: 25px;
+        }
+
+        @media (max-width: 576px) {
+            .carousel-item img {
+                height: 250px;
+            }
+            .product-img {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+  <header style="background-color: rgb(25,145,145);" class="fixed-top shadow">
+    <nav class="navbar navbar-expand-lg navbar-light bg-transparent">
+        <div class="container">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img style="height: 40px; width: 40px;" src="https://g-cdn.blinkco.io/ordering-system/55860/logo/1739797519-logo.png">
+                <h2 style="color: white; margin-left: 10px;"><strong>SOFT SWIRL</strong></h2>
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto">
+                   <li class="nav-item"><a class="nav-link text-white" href="./index.html">Home</a></li>
+<li class="nav-item"><a class="nav-link text-white active fw-bold" href="./About.html">About</a></li>
+<li class="nav-item"><a class="nav-link text-white" href="./contact.html">Contact</a></li>
+<li class="nav-item"><a class="nav-link text-white" href="./gallary.html">Gallery</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+
+
+<main class="container py-5">
+
+    <div class="row g-4 align-items-center">
+        <!-- Carousel -->
+        <div class="col-lg-6">
+            <div id="carouselExample" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://i.ytimg.com/vi/bjWxrmNeW5U/hq720.jpg" class="d-block w-100">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://scontent.fkhi2-2.fna.fbcdn.net/v/t39.30808-6/488911557_1141387447998915_770190119555681574_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=u_7LEc0DKgMQ7kNvwHbwEgO&_nc_oc=AdktPDZ6sG9X85XhMWrUSzOsj8zvU8tI6dJyXS6KtbHlo5wY5KlDwhn1RgEILNCDV3A&_nc_zt=23&_nc_ht=scontent.fkhi2-2.fna&_nc_gid=uNJbEQOrk2ZLUjvHsDb97A&oh=00_AfjXCIINI7K2MeHTu7A-1_O8kRBbxA4UaX25_RR8PL_oeA&oe=692F7165" class="d-block w-100">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://tb-static.uber.com/prod/image-proc/processed_images/dcb704edab8c57a9a92e4fe1c9b04201/50446f64f31cbefe66558fc47f50a9d6.jpeg" class="d-block w-100">
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- About Text -->
+        <div class="col-lg-6">
+            <h1><strong>About Us</strong></h1>
+            <p style="text-align: justify;">
+                Soft Swirl was created with one simple idea — to make every moment sweeter. From creamy soft-serve to refreshing frozen treats, we blend quality ingredients, rich flavors, and creativity to deliver a dessert experience like no other.
+            </p>
+
+            <p style="text-align: justify;">
+                We experiment with new flavors, beautiful designs, and modern dessert trends to keep things exciting. Whether it's a celebration or a simple sweet craving, Soft Swirl is here to make every bite memorable.
+            </p>
+        </div>
+    </div>
+
+    <!-- Top Selling -->
+    <marquee behavior="scroll" direction="right"><h2 class="text-center mt-5 mb-3">⭐✔ Top Selling ✔⭐</h2></marquee>
+
+    <div class="row g-4 justify-content-center text-center">
+
+        <div class="col-10 col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="./images/img1.jpg" alt="">
+        </div>
+
+        <div class="col-10 col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="./images/pic.jpg" alt="">
+        </div>
+
+        <div class="col-10 col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="./images/pic2.jpg" alt="">
+        </div>
+
+        <div class="col-10 col-sm-6 col-md-4 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="./images/pic3.jpg" alt="">
+        </div>
+
+    </div>
+
+    <!-- Moving Banners -->
+    <div class="mt-5 p-3 rounded" style="background-color: rgb(0,196,186);">
+        <marquee><img src="https://g-cdn.blinkco.io/ordering-system/55860/section_banner/1738155908575.jpg" height="150"></marquee>
+        <marquee direction="right"><img src="https://g-cdn.blinkco.io/ordering-system/55860/web_splash/1738155818.jpg" height="150"></marquee>
+    </div>
+
+</main>
+
+<!-- Footer -->
+<footer style="background-color: rgb(21,159,184); border-top: 2px solid white; height: 80px;">
+    <h2 class="text-center text-white"><strong>Soft Swirl</strong> Accept All Terms & Conditions 2025</h2>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.min.js"></script>
+
+</body>
+</html>

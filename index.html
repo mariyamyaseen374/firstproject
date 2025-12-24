@@ -1,0 +1,654 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <title>SOFT SWIRL</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <style>
+        body {
+            margin: 0;
+            padding-top: 90px;
+            background-color: whitesmoke;
+        }
+
+        header {
+            background-color: rgb(25, 145, 145);
+        }
+
+        /* Navbar brand text */
+        .navbar-brand h2 {
+            color: white;
+            font-size: 26px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+
+        .nav-link.active {
+            text-decoration: underline;
+            color: white !important;
+        }
+
+        /* Carousel */
+        .carousel-container {
+            width: 93%;
+            margin: 30px auto;
+        }
+
+        .carousel-container img {
+            height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 992px) {
+            .carousel-container img {
+                height: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-container img {
+                height: 220px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .carousel-container img {
+                height: 160px;
+            }
+        }
+
+        /* Category buttons */
+        .aqua-btn,
+        .aqua-btn1 {
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            padding: 1rem;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .aqua-btn {
+            background-color: #00cfcf;
+        }
+
+        .aqua-btn:hover {
+            background-color: #087b83;
+        }
+
+        .aqua-btn1 {
+            background-color: #087b83;
+        }
+
+        .aqua-btn1:hover {
+            background-color: #00cfcf;
+        }
+
+        /* Section images */
+        .section-img h2 {
+            font-family: sans-serif;
+            font-size: 40px;
+            font-weight: 700;
+            margin-left: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-img img {
+            width: 95%;
+            border-radius: 30px;
+            margin-left: 30px;
+            display: block;
+        }
+
+        /* Product images */
+        .product-img {
+            width: 100%;
+            max-width: 250px;
+            height: 300px;
+            border-radius: 15px;
+            object-fit: contain;
+            transition: transform 0.3s, border 0.3s;
+            background-color: white;
+        }
+
+        .product-img:hover {
+            transform: scale(1.05);
+            border: 3px solid aqua;
+        }
+
+        /* Modal styling */
+        .custom-modal {
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #007bff;
+            color: white;
+            border-bottom: none;
+        }
+
+        .modal-footer {
+            border-top: none;
+        }
+
+        .form-label {
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            transition: 0.3s;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+        }
+
+        .open-modal-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 40px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 30px;
+            border: none;
+            background-color: #00cfcf;
+            color: white;
+            cursor: pointer;
+        }
+
+        .open-modal-btn:hover {
+            background-color: #087b83;
+        }
+
+        /* Accordion */
+        .accordion-item {
+            background-color: rgb(31, 231, 221);
+        }
+
+        .accordion-button {
+            font-weight: 600;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .section-img img {
+                width: 90%;
+                margin-left: 15px;
+                border-radius: 20px;
+            }
+
+            .section-img h2 {
+                font-size: 35px;
+                margin-left: 15px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .section-img h2 {
+                font-size: 30px;
+                margin-left: 15px;
+            }
+
+            .section-img img {
+                width: 90%;
+                margin-left: 15px;
+                border-radius: 20px;
+            }
+
+            .product-img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .aqua-btn,
+            .aqua-btn1 {
+                padding: 0.8rem;
+                font-size: 14px;
+            }
+        }
+
+        
+        @media (max-width: 480px) {
+            .section-img h2 {
+                font-size: 25px;
+                margin-left: 10px;
+            }
+
+            .section-img img {
+                width: 85%;
+                margin-left: 10px;
+                border-radius: 15px;
+            }
+
+            .product-img {
+                max-width: 100%;
+                height: auto;
+            }
+
+            .aqua-btn,
+            .aqua-btn1 {
+                padding: 0.6rem;
+                font-size: 12px;
+            }
+        }
+.accordion-button {
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+    }
+    .accordion-button::after {
+        margin-left: auto;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+        .accordion-button {
+            font-size: 18px;
+            padding: 0.8rem 1rem;
+        }
+    }
+    @media (max-width: 768px) {
+        .accordion-button {
+            font-size: 16px;
+            padding: 0.7rem 0.8rem;
+        }
+    }
+    @media (max-width: 480px) {
+        .accordion-button {
+            font-size: 14px;
+            padding: 0.6rem 0.7rem;
+        }
+    }
+        footer {
+            background-color: rgb(21, 159, 184);
+            border-top: 2px solid white;
+            height: 70px;
+            text-align: center;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <header class="fixed-top shadow">
+        <nav class="navbar navbar-expand-lg navbar-light bg-transparent">
+            <div class="container">
+                <a class="navbar-brand d-flex align-items-center" href="./home2.html">
+                    <img style="height: 50px;" src="https://g-cdn.blinkco.io/ordering-system/55860/logo/1739797519-logo.png">
+                    <h2 style="font-weight: 700;font-size: 32px;">SOFT SWIRL</h2>
+                </a>
+
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navMenu">
+                    <ul class="navbar-nav ms-auto text-center">
+                        <li class="nav-item"><a class="nav-link text-white active fw-bold" href="./index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="./About.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="./contact.html">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link text-white" href="./gallary.html">Gallery</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- ===== CAROUSEL ===== -->
+    <main>
+        <div class="carousel-container">
+            <div id="carouselId" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#carouselId" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#carouselId" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#carouselId" data-bs-slide-to="2"></button>
+                </div>
+
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="https://g-cdn.blinkco.io/ordering-system/55860/web_splash/1744114918.jpg" class="d-block w-100">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://g-cdn.blinkco.io/ordering-system/55860/web_splash/1738155818.jpg" class="d-block w-100">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://g-cdn.blinkco.io/ordering-system/55860/section_banner/1738155950947.jpg" class="d-block w-100">
+                    </div>
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===== CATEGORY BUTTON GRID ===== -->
+        <div class="container mt-4">
+            <div class="row g-3 justify-content-center">
+                <div class="col-6 col-md-4 col-lg-2"><div class="aqua-btn1">DEALS</div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="aqua-btn">VANILLA</div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="aqua-btn">CHOCOLATE</div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="aqua-btn">FUDGE</div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="aqua-btn">SHAKES</div></div>
+                <div class="col-6 col-md-4 col-lg-2"><div class="aqua-btn">BURGERS</div></div>
+            </div>
+        </div>
+
+        <!-- ===== SECTIONS AND PRODUCTS ===== -->
+       <!-- ===== DEALS SECTION ===== -->
+<div class="section-img mt-5">
+    <h2>Deals</h2>
+    <img src="https://g-cdn.blinkco.io/ordering-system/55860/section_banner/1757618731288.jpg" alt="Deals Banner">
+</div>
+
+<div class="container mt-4">
+    <div class="row justify-content-center g-4">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1757619365471.jpg" alt="Dish 1">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1757618978264.jpg" alt="Dish 2">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1757619267750.jpg" alt="Dish 3">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1757619160971.jpg" alt="Dish 4">
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL ===== -->
+<button type="button" class="open-modal-btn" data-bs-toggle="modal" data-bs-target="#modalId">Add To Cart</button>
+<div class="modal fade" id="modalId" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content custom-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control mb-2" placeholder="Type your name" required>
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control mb-2" placeholder="Enter your address" required>
+                <label class="form-label">Flavour</label>
+                <input type="text" class="form-control mb-2" placeholder="Choose flavour" required>
+                <label class="form-label">Your Order</label>
+                <input type="text" class="form-control mb-2" placeholder="What do you want?" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+     <!-- ===== SECOND DUPLICATE SECTION ===== -->
+<div class="section-img mt-5">
+    <h2>Shakes</h2>
+    <img src="https://g-cdn.blinkco.io/ordering-system/55860/section_banner/1738156096476.jpg" alt="Shakes Banner">
+</div>
+<div class="container mt-4">
+    <div class="row justify-content-center g-4">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738660371420.png" alt="Shake 1">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738660316725.png" alt="Shake 2">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738660327914.png" alt="Shake 3">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738660301224.png" alt="Shake 4">
+        </div>
+    </div>
+</div>
+
+
+        <!-- ===== SECOND MODAL ===== -->
+        <button type="button" class="open-modal-btn" data-bs-toggle="modal" data-bs-target="#modalId2">Add To cart</button>
+        <div class="modal fade" id="modalId2" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content custom-modal">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Order Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body">
+                        <label class="form-label">Name</label>
+                        <input type="text" class="form-control mb-2" placeholder="Type your name" required>
+                        <label class="form-label">Address</label>
+                        <input type="text" class="form-control mb-2" placeholder="Enter your address" required>
+                        <label class="form-label">Flavour</label>
+                        <input type="text" class="form-control mb-2" placeholder="Choose flavour" required>
+                        <label class="form-label">Quantity</label>
+                        <input type="text" class="form-control mb-2" placeholder="How many shakes?" required>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                        <button type="button" class="btn btn-primary">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- ===== 3rd SECTION: Vanila Sundaes ===== -->
+<div class="section-img mt-5">
+    <h2>Vanila Sundaes</h2>
+    <img src="https://g-cdn.blinkco.io/ordering-system/55860/section_banner/1738155950947.jpg" alt="Vanila Sundaes Banner">
+</div>
+
+<!-- ===== PRODUCT IMAGE GRID ===== -->
+<div class="container mt-4">
+    <div class="row justify-content-center g-4">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659722665.png" alt="Dish 1">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659787356.png" alt="Dish 2">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659664039.png" alt="Dish 3">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659771401.png" alt="Dish 4">
+        </div>
+    </div>
+</div>
+
+<!-- ===== MODAL BUTTON ===== -->
+<button type="button" class="open-modal-btn" data-bs-toggle="modal" data-bs-target="#modalVanilaSundaes">Add To Cart</button>
+
+<!-- ===== MODAL ===== -->
+<div class="modal fade" id="modalVanilaSundaes" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content custom-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control mb-2" placeholder="Type your name" required>
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control mb-2" placeholder="Enter your address" required>
+                <label class="form-label">Flavour</label>
+                <input type="text" class="form-control mb-2" placeholder="Choose flavour" required>
+                <label class="form-label">Your Order</label>
+                <input type="text" class="form-control mb-2" placeholder="What do you want?" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- ===== VANILLA SWIRLS SECTION ===== -->
+<div class="section-img mt-5">
+    <h2>Vanilla Swirls</h2>
+    <img src="https://g-cdn.blinkco.io/ordering-system/55860/section_banner/1738155908575.jpg" alt="Vanilla Swirls Banner">
+</div>
+
+<!-- ===== PRODUCT IMAGE GRID ===== -->
+<div class="container mt-4">
+    <div class="row justify-content-center g-4">
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659245260.png" alt="Dish 1">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659258143.png" alt="Dish 2">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659284938.png" alt="Dish 3">
+        </div>
+        <div class="col-12 col-sm-6 col-md-6 col-lg-3 d-flex justify-content-center">
+            <img class="product-img" src="https://g-cdn.blinkco.io/ordering-system/55860/dish_image/1738659298046.png" alt="Dish 4">
+        </div>
+    </div>
+</div>
+
+<!-- ===== ADD TO CART BUTTON ===== -->
+<button type="button" class="open-modal-btn" data-bs-toggle="modal" data-bs-target="#modalId">
+    Add To Cart
+</button>
+
+<!-- ===== MODAL ===== -->
+<div class="modal fade" id="modalId" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content custom-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">Order Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control mb-2" placeholder="Type your name" required>
+                <label class="form-label">Address</label>
+                <input type="text" class="form-control mb-2" placeholder="Enter your address" required>
+                <label class="form-label">Flavour</label>
+                <input type="text" class="form-control mb-2" placeholder="Choose flavour" required>
+                <label class="form-label">Your Order</label>
+                <input type="text" class="form-control mb-2" placeholder="What do you want?" required>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+    <!-- ===== ACCORDION ===== -->
+<div class="container my-5">
+    <div class="accordion" id="faqAccordion">
+
+        <!-- Item 1 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingOne">
+                <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne">
+                    🍦 What is Soft Swirl?
+                </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Soft Swirl is a premium ice cream and dessert shop offering a variety of delicious treats including shakes, burgers, and more.
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingTwo">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo">
+                    🛒 How to place an order?
+                </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    You can place your order using the “Add To Cart” button or “Order Shake” button. Fill out the form and submit.
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingThree">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree">
+                    🕖 What are your opening hours?
+                </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    We are open daily from 10:00 AM to 11:00 PM.
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFour">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour">
+                    🎂 Can I customize my ice cream order?
+                </button>
+            </h2>
+            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    Yes! You can choose your base flavor, toppings, and sauces to make your perfect dessert.
+                </div>
+            </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="accordion-item">
+            <h2 class="accordion-header" id="headingFive">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive">
+                    📞 How can I contact customer support?
+                </button>
+            </h2>
+            <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                <div class="accordion-body">
+                    You can call our support number or send us a message through the “Contact” page on the website.
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        &copy; 2025 Soft Swirl. All rights reserved.
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
